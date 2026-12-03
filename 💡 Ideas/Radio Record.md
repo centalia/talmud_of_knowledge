@@ -5,14 +5,14 @@ tags:
   - qt
   - radio
   - portfolio
-status: idea
+status: work
 created: 2026-11-23
 completed:
 ---
 
 # Radio Record — Python + Qt
 
-> [!abstract] Статус: В планах
+> [!abstract] Статус: В работе
 > CLI-ядро на Python, потом GUI на PySide6 в стиле iTunes. Цель — портфолио и практика Python/Qt.
 
 ## 💡 Суть
@@ -43,19 +43,19 @@ completed:
 ### Этап 1 — Бэкенд
 
 - [x] Создать пакет `radio_record/`
-- [ ] `stations.py`: 5 станций хардкодом, `get_all`
+- [x] `stations.py`: 5 станций хардкодом, `get_all`
 - [x] Тесты на `stations`: найденная станция
-- [ ] `player.py`: проверка `mpv`, `play`, `stop`
-- [ ] Тест на `player`: нет mpv → понятное исключение (мок)
-- [ ] Проверка из Python-консоли: `Player().play(station.url)` играет
+- [x] `player.py`: проверка `mpv`, `play`, `stop`
+- [x] Тест на `player`: нет mpv → понятное исключение (мок)
+- [x] Проверка из Python-консоли: `Player().play(station.url)` играет
 
 ### Этап 2 — CLI
 
-- [ ] `cli.py`: `argparse`, команды `list`, `play <slug>`, `stop`
-- [ ] `python -m radio_record list` печатает станции
-- [ ] `python -m radio_record play record` играет
-- [ ] Обработка ошибок: нет mpv, неизвестная станция → сообщение и код 1
-- [ ] `pyproject.toml` + entry point `radio-record`
+- [x] `cli.py`: `argparse`, команды `list`, `play <slug>`, `stop`
+- [x] `python -m radio_record list` печатает станции
+- [x] `python -m radio_record play record` играет
+- [x] Обработка ошибок: нет mpv, неизвестная станция → сообщение и код 1
+- [x] `pyproject.toml` + entry point `radio-record`
 
 ### Этап 3 — Портфолио-минимум
 
@@ -98,10 +98,4 @@ completed:
 - PySide6 examples — `pyside6-examples`, раздел `widgets/`.
 - Qt for Python docs — doc.qt.io/qtforpython.
 - KDE Developer — develop.kde.org (если потом плагины).
-
-## ✅ Критерий готовности для портфолио
-
-- CLI ставится и работает: `radio-record list`, `radio-record play record`.
-- Тесты зелёные, CI проходит.
-- README с примером и описанием.
-- GUI (если успеешь): скриншот, запуск, выбор станции, play/pause.
+	
