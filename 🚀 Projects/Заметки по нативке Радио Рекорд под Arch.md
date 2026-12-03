@@ -19,9 +19,25 @@ dict_keys(['result']) # <== Единственный ключ
 ```
 
 - `stations = data["result"]["stations"]`, потом `len(stations)` 
+```python
+>>> stations = data["result"]["stations"]
+>>> len(stations)
+117 # <== Именно столько радиостанций должно быть
+```
 
+- Срез из 3 радиостанций. Вывод `stations[0]["title"]` и `stations[0]["stream_320"]`.
+```python
+>>> for st in stations[:3]:
+...     print(st["title"], st["stream_320"])
+...     
+Record https://radiorecord.hostingradio.ru/rr_main96.aacp
+Russian Mix https://radiorecord.hostingradio.ru/rus96.aacp
+Хиты всех времен https://radiorecord.hostingradio.ru/alltimers96.aacp
+```
+- Проверка данных
+```
 
-- `stations[0]["title"]` и `stations[0]["stream_320"]`.
+```
 
 #### Из Клауда
 ``` python
