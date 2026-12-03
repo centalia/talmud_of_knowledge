@@ -1,17 +1,27 @@
 ##### 3.12.2026
 #### В интерпретаторе
-1. `import json`
-2. `with open("имя_файла.json", encoding="utf-8") as f:`, 
+
+- `import json`
+- `with open("имя_файла.json", encoding="utf-8") as f:`, 
 		Грузим файлик ==🟡`json.load(f)`== и сохраняем результат в переменную ==🟠`data`==
 
-3. `type(data)`
-``` 
+- `type(data)`
+``` python
 >>> type(data)
 <class 'dict'>
 ```
-3. `data.keys()` ==result== <-- единственный ключ
-4. `stations = data["result"]["stations"]`, потом `len(stations)` Вывод ==🔴117== должен быть
-5. `stations[0]["title"]` и `stations[0]["stream_320"]`.
+
+- `data.keys()` 
+
+```python
+>>> data.keys()
+dict_keys(['result']) # <== Единственный ключ
+```
+
+- `stations = data["result"]["stations"]`, потом `len(stations)` 
+
+
+- `stations[0]["title"]` и `stations[0]["stream_320"]`.
 
 #### Из Клауда
 ``` python
