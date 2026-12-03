@@ -8,8 +8,8 @@
 5. `stations = data["result"]["stations"]`, потом `len(stations)` Вывод ==🔴117== должен быть
 6. `stations[0]["title"]` и `stations[0]["stream_320"]`.
 
-Из Клауда
-```
+#### Из Клауда
+``` python
 def load_stations(path):
     with open(path, encoding="utf-8") as f:
         data = ???
@@ -18,3 +18,10 @@ def load_stations(path):
         ...
     return result
 ```
+
+#### Проверка на наличие ссылок
+~~~ python
+for st in stations:
+     if not stations[0].get("stream_320"):
+         print(st["title"], "без ссылки")
+~~~
