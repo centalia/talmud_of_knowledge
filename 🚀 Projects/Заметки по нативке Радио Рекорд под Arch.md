@@ -176,11 +176,14 @@ Russian Mix https://radiorecord.hostingradio.ru/rus96.aacp
 #### Из Клауда
 ``` python
 def load_stations(path):
-    with open(path, encoding="utf-8") as f:
-        data = ???
+    with open(path, encoding="utf_8") as f:
+        data = json.load(f)
+    stations = data["result"]["stations"]
     result = []
-    for st in ???:
-        ...
+    for st in stations:
+        if not st.get("stream_320"):
+            continue
+        result.append(Station(st["title"], st["stream_320"]))
     return result
 ```
 
@@ -190,3 +193,7 @@ for st in stations:
      if not stations[0].get("stream_320"):
          print(st["title"], "без ссылки")
 ~~~
+
+##### 8.12.2026
+
+### Тесты 
