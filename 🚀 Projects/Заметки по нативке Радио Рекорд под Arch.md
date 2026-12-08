@@ -237,3 +237,4 @@ Now Playing: Black Rap
 Now Playing: Groove/Tribal
 ```
 
+- `get_by_index` мигрировал в метод `Radio.get_station`. Убрал костыли. Парсер готов.
