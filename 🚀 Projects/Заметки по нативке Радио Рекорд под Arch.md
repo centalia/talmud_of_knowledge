@@ -222,4 +222,18 @@ for st in stations:
 python cli.py
 >list
 > # Показал 117 строк
+> play 2 # Заиграла Tiesto из захардкоженного списка, должна была Russian Mix. 
 ```
+
+- Сделал костыль в `stations.py`. Убрал захардкоженый список и вместо него, подключил парсер
+
+``` python
+python cli.py
+>play 2
+Now Playing: Russian Mix
+>play 56
+Now Playing: Black Rap
+>play 117
+Now Playing: Groove/Tribal
+```
+
