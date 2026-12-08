@@ -197,3 +197,13 @@ for st in stations:
 ##### 8.12.2026
 
 ### Тесты 
+``` python
+>>> from stations import load_stations # Импортируем функцию
+>>> lst = load_stations("api.json") # Подгружаем json с сайта радио Рекорд
+>>> len(lst) # Спрашиваем размер массива. Должно быть 117 
+117 # Верно
+>>> lst[0].name # Спрашиваем имя первого элемента массива
+'Record' # Верно. В файле первым по счету идет |0|{ id: 15016, prefix: "record", title: "Record", … }|
+>>> lst[0].url # Спрашиваем ссылку первого элемента массива
+'https://radiorecord.hostingradio.ru/rr_main96.aacp' # Верно
+```
