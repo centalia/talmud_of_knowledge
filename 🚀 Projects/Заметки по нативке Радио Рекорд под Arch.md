@@ -281,13 +281,20 @@ Now Playing: Groove/Tribal
 }
 ```
 
-- #### Цвета: фирменный градиент Радио Рекорд (`#ff4e10 → #e8a700` уже используется).
+- #### Цвета: фирменный градиент Радио Рекорд 
 
 Так же нашел градиент 
 
 ``` css
 --brand-orange-yellow: linear-gradient(100deg, #ff4e10 42.63%, #e8a700 100%);
+```
 
+==🔴Вместо `linear-gradient` надо использовать `qlineargradient`==
+
+Подложка под градиентом
+
+``` css
+background: #fc581f4d;
 ```
 
 - Тень: если есть на сайте — `QGraphicsDropShadowEffect` или `border`-трюк.
