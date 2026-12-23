@@ -238,3 +238,105 @@ Now Playing: Groove/Tribal
 ```
 
 - `get_by_index` мигрировал в метод `Radio.get_station`. Убрал костыли. Парсер готов.
+
+##### 23.12.26
+
+На сайте Radio Record кнопка воспроизведения имеет свой стиль и анимацию (вероятно, спрайтовую — через jQuery `animateSprite`). Нужно повторить это в `RadioGUI`: форма, цвета, градиент, тень — через QSS, анимация — через PySide6-механизмы.
+
+## 🔍Нужно выяснить:
+
+#### Как именно анимируется кнопка на сайте?
+  - спрайтовая ли анимация?  — наиболее вероятно;
+  - используется ли CSS-переходы? 
+  - SVG-анимация.
+  
+#### Где взять спрайт-лист или иконки?
+  - исходники сайта 
+  - репозиторий `Rimfoer/Radio-Record-Player-ver.-1.104s` (папка `img`);
+  - репозиторий `goderfly/radio-record-windows-app` (папка `assets`, темы).
+#### Точные цвета и форма кнопки 
+
+## 🎨 Стиль QSS
+
+- #### Форма: круглая `border-radius: 50%`
+
+Судя по DevTools, нашел стили кнопки
+
+``` css
+@layer features {
+  @media (min-width: 1024px) {
+    .player-play-button-module__6tkAma__button {
+      background: #fc581f4d;
+      border: none;
+      border-radius: 50%; /* <-- кнопка круглая */ 
+      justify-content: center;
+      align-items: center;
+      display: flex;
+      position: relative;
+      outline: none !important;
+      width: 64px !important;
+      height: 64px !important;
+    }
+  }
+}
+```
+
+- #### Цвета: фирменный градиент Радио Рекорд (`#ff4e10 → #e8a700` уже используется).
+
+Так же нашел градиент 
+
+``` css
+--brand-orange-yellow: linear-gradient(100deg, #ff4e10 42.63%, #e8a700 100%);
+
+```
+
+- Тень: если есть на сайте — `QGraphicsDropShadowEffect` или `border`-трюк.
+- Состояния: `:hover`, `:pressed` — как на сайте.
+- Иконка: play → pause/stop, если анимация переключает состояние.
+
+## 🎬 Анимация (варианты по типу)
+
+### Если спрайтовая (наиболее вероятно)
+
+- `QLabel` или `QPushButton` с фиксированным размером (равным кадру).
+- Загрузить спрайт в `QPixmap`.
+- `QTimer` с интервалом кадра (например, 100 мс).
+- В слоте таймера: `pixmap.copy(x, y, w, h)` — вырезать следующий кадр.
+- По нажатию: запуск/остановка таймера + переключение состояния.
+
+### Если CSS-переходы
+
+- `QPropertyAnimation` на `opacity`, `iconSize`, `geometry`.
+- Пример: hover → плавно увеличить `iconSize` с 32 до 36 за 200 мс.
+
+### Если сложная (вращение, пульсация)
+
+- Комбинация `QPropertyAnimation` + `QGraphicsEffect`.
+- Или `paintEvent` вручную (вращающийся диск, пульсация).
+
+## 📦 Где взять ресурсы
+
+- `Rimfoer/Radio-Record-Player-ver.-1.104s` — папка `img`.
+- `goderfly/radio-record-windows-app` — папка `assets`, темы (`theme.ts` или CSS).
+- DevTools на сайте: `Network` → фильтр `Img` → сохранить спрайт/иконки.
+
+## ⚠️ Грабли
+
+- QSS: `border-radius` работает только с `border` (уже проходили на кнопке).
+- QSS: `padding` — только одним значением, не двумя.
+- QSS: градиенты — только `qlineargradient`, не CSS `linear-gradient`.
+- Спрайт может быть в нескольких файлах или в одном большом — проверить.
+- Если спрайт-лист большой — `QTimer` + `copy()` может подтормаживать; альтернатива — `QMovie` (если GIF) или предзагрузка кадров в список `QPixmap`.
+
+## ✅ Критерий готовности
+
+- Кнопка выглядит как на сайте (форма, цвет, тень).
+- Анимация работает при наведении/нажатии.
+- Состояния play/stop переключаются визуально.
+- Не ломает существующую логику `on_toggle` / `station_on` / `station_off`.
+
+## 🔗 Ссылки
+
+- `Rimfoer/Radio-Record-Player-ver.-1.104s` — пример плеера с ресурсами.
+- `goderfly/radio-record-windows-app` — темы и палитра сайта.
+- Документация Qt: `QPropertyAnimation`, `QTimer`, `QPixmap.copy`, `QGraphicsDropShadowEffect`.
